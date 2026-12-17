@@ -220,8 +220,8 @@ MainWindow::onJavascriptResult(const QCefBrowserId& browserId,
 void
 MainWindow::onLoadingStateChanged(const QCefBrowserId& browserId, bool isLoading, bool canGoBack, bool canGoForward)
 {
-  qDebug() << "onLoadingStateChanged, browserId:" << browserId << ", isLoading:" << isLoading
-           << ", canGoBack:" << canGoBack << ", canGoForward:" << canGoForward;
+  // qDebug() << "onLoadingStateChanged, browserId:" << browserId << ", isLoading:" << isLoading
+           // << ", canGoBack:" << canGoBack << ", canGoForward:" << canGoForward;
 }
 
 void
@@ -230,15 +230,15 @@ MainWindow::onLoadStart(const QCefBrowserId& browserId,
                         bool isMainFrame,
                         int transitionType)
 {
-  qDebug() << "onLoadStart, browserId:" << browserId << ", frameId:" << frameId << ", isMainFrame:" << isMainFrame
-           << ", transitionType:" << transitionType;
+  // qDebug() << "onLoadStart, browserId:" << browserId << ", frameId:" << frameId << ", isMainFrame:" << isMainFrame
+           // << ", transitionType:" << transitionType;
 }
 
 void
 MainWindow::onLoadEnd(const QCefBrowserId& browserId, const QCefFrameId& frameId, bool isMainFrame, int httpStatusCode)
 {
-  qDebug() << "onLoadEnd, browserId:" << browserId << ", frameId:" << frameId << ", isMainFrame:" << isMainFrame
-           << ", httpStatusCode:" << httpStatusCode;
+  // qDebug() << "onLoadEnd, browserId:" << browserId << ", frameId:" << frameId << ", isMainFrame:" << isMainFrame
+           // << ", httpStatusCode:" << httpStatusCode;
 }
 
 void
@@ -249,8 +249,8 @@ MainWindow::onLoadError(const QCefBrowserId& browserId,
                         const QString& errorMsg,
                         const QString& failedUrl)
 {
-  qDebug() << "onLoadError, browserId:" << browserId << ", frameId:" << frameId << ", isMainFrame:" << isMainFrame
-           << ", errorCode:" << errorCode;
+  // qDebug() << "onLoadError, browserId:" << browserId << ", frameId:" << frameId << ", isMainFrame:" << isMainFrame
+           // << ", errorCode:" << errorCode;
 }
 
 void

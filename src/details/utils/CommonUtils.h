@@ -44,13 +44,13 @@ public:
   FunctionLogger(const QString& fn)
     : functionName_(fn)
   {
-    qDebug() << "+++" << functionName_;
+    // qDebug() << "+++" << functionName_;
   }
 
   /// <summary>
   /// Destructor logs function exit.
   /// </summary>
-  ~FunctionLogger() { qDebug() << "---" << functionName_; }
+  // ~FunctionLogger() { qDebug() << "---" << functionName_; }
 
   /// <summary>
   /// The name of the function being logged.

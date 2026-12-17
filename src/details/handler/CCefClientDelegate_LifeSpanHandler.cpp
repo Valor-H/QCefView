@@ -127,7 +127,7 @@ CCefClientDelegate::onAfterCreate(CefRefPtr<CefBrowser>& browser)
     auto height = rect.bottom - rect.top;
 
 #if defined(DEBUG) || defined(_DEBUG)
-    qDebug() << "Native CEF window size:" << width << ", " << height;
+    // qDebug() << "Native CEF window size:" << width << ", " << height;
 #endif
 
     // strange behavior: when we create QWindow from native window handle
@@ -139,7 +139,7 @@ CCefClientDelegate::onAfterCreate(CefRefPtr<CefBrowser>& browser)
     w = QWindow::fromWinId((WId)(winHandle));
 
 #if defined(DEBUG) || defined(_DEBUG)
-    qDebug() << "Before fix, QWindow size:" << w->size();
+    // qDebug() << "Before fix, QWindow size:" << w->size();
 #endif
 
     // fix the window size
@@ -148,7 +148,7 @@ CCefClientDelegate::onAfterCreate(CefRefPtr<CefBrowser>& browser)
     }
 
 #if defined(DEBUG) || defined(_DEBUG)
-    qDebug() << "Before fix, QWindow size:" << w->size();
+    // qDebug() << "Before fix, QWindow size:" << w->size();
 #endif
 #else
     w = QWindow::fromWinId((WId)(winHandle));
@@ -178,7 +178,7 @@ CCefClientDelegate::onAfterCreate(CefRefPtr<CefBrowser>& browser)
 bool
 CCefClientDelegate::doClose(CefRefPtr<CefBrowser>& browser)
 {
-  qDebug() << "destroy browser from native";
+  // qDebug() << "destroy browser from native";
 
   return false;
 }
@@ -186,7 +186,7 @@ CCefClientDelegate::doClose(CefRefPtr<CefBrowser>& browser)
 bool
 CCefClientDelegate::requestClose(CefRefPtr<CefBrowser>& browser)
 {
-  qDebug() << "destroy browser request from web";
+  // qDebug() << "destroy browser request from web";
 
   auto pCefViewPrivate = pCefViewPrivate_.lock();
   if (!pCefViewPrivate) {

@@ -65,7 +65,7 @@ QCefView::QCefView(QWidget* parent /*= 0*/, Qt::WindowFlags f /*= Qt::WindowFlag
 
 QCefView::~QCefView()
 {
-  qDebug() << this << "is being destructed";
+  // qDebug() << this << "is being destructed";
 
   if (d_ptr) {
     // destroy under layer cef browser

@@ -12,7 +12,7 @@ CCefAppDelegate::CCefAppDelegate(QCefContextPrivate* context, CommandLineArgs ar
 
 CCefAppDelegate::~CCefAppDelegate()
 {
-  qDebug() << "CCefAppDelegate is being destructed";
+  // qDebug() << "CCefAppDelegate is being destructed";
 }
 
 void

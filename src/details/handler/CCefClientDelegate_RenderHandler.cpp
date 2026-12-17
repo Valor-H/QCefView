@@ -185,7 +185,7 @@ CCefClientDelegate::updateDragCursor(CefRefPtr<CefBrowser>& browser, CefRenderHa
 {
   AcquireAndValidateCefViewPrivate(pCefViewPrivate);
 
-  qDebug() << "CCefClientDelegate::updateDragCursor:" << operation;
+  // qDebug() << "CCefClientDelegate::updateDragCursor:" << operation;
 
   return pCefViewPrivate->updateDragOperation(operation);
 }

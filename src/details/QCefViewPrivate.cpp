@@ -65,7 +65,7 @@ QCefViewPrivate::QCefViewPrivate(QCefView* view, QCefContextPrivate* ctx, const 
 
 QCefViewPrivate::~QCefViewPrivate()
 {
-  qDebug() << this << "is being destructed";
+  // qDebug() << this << "is being destructed";
 
   sLiveInstances.remove(this);
 }
@@ -167,7 +167,7 @@ QCefViewPrivate::createCefBrowser(const QString& url, const QCefSettingPrivate* 
     if (setting) {
       windowInitialSize = setting->windowInitialSize_;
     }
-    qDebug() << "Browser init size:" << windowInitialSize;
+    // qDebug() << "Browser init size:" << windowInitialSize;
 
     ncw.qBrowserWindow_ = new QCefWindow();
     ncw.qBrowserWindow_->resize(windowInitialSize);
@@ -212,7 +212,7 @@ QCefViewPrivate::destroyCefBrowser()
   if (!pClient_)
     return;
 
-  qDebug() << "destroy browser from native";
+  // qDebug() << "destroy browser from native";
 
   if (!isOSRModeEnabled_ && ncw.qBrowserWidget_) {
     // remove from parent, prevent from being destroyed
@@ -300,7 +300,7 @@ QCefViewPrivate::onCefBrowserCreated(CefRefPtr<CefBrowser> browser, QWindow* win
     // emit signal
     emit q->nativeBrowserCreated(window);
 
-    qDebug() << "CEF Window Native ID:" << window->winId();
+    // qDebug() << "CEF Window Native ID:" << window->winId();
 
     // create widget for cef window
     ncw.qBrowserWidget_ = ncw.qBrowserWindow_->attachCefWindow(window, q);
@@ -319,7 +319,7 @@ QCefViewPrivate::onCefBrowserCreated(CefRefPtr<CefBrowser> browser, QWindow* win
     ncw.qBrowserWindow_->applyMask(q->mask());
 
     // resize to eliminate flicker
-    qDebug() << "Host QCefView size:" << q->size();
+    // qDebug() << "Host QCefView size:" << q->size();
     ncw.qBrowserWidget_->resize(q->size());
 
     // initialize the layout and add browser widget to the layout
@@ -527,7 +527,7 @@ QCefViewPrivate::onCefWindowGotFocus()
     return;
   }
 
-  qDebug() << "----- " << this << "::onCefWindowGotFocus()";
+  // qDebug() << "----- " << this << "::onCefWindowGotFocus()";
 
   if (isOSRModeEnabled_) {
     // update CEF focus status
@@ -917,13 +917,13 @@ QCefViewPrivate::eventFilter(QObject* watched, QEvent* event)
     } break;
     case QEvent::FocusIn: {
       if (!isOSRModeEnabled_ && watched == ncw.qBrowserWindow_) {
-        qDebug() << "----- event to ncw.qBrowserWindow_:" << event;
+        // qDebug() << "----- event to ncw.qBrowserWindow_:" << event;
         q->focusInEvent(static_cast<QFocusEvent*>(event));
       }
     } break;
     case QEvent::FocusOut: {
       if (!isOSRModeEnabled_ && watched == ncw.qBrowserWindow_) {
-        qDebug() << "----- event to ncw.qBrowserWindow_:" << event;
+        // qDebug() << "----- event to ncw.qBrowserWindow_:" << event;
         q->focusOutEvent(static_cast<QFocusEvent*>(event));
       }
     } break;

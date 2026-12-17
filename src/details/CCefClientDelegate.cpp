@@ -13,7 +13,7 @@ CCefClientDelegate::CCefClientDelegate(QSharedPointer<QCefViewPrivate> p)
 
 CCefClientDelegate::~CCefClientDelegate()
 {
-  qDebug() << "CCefClientDelegate is being destructed";
+  // qDebug() << "CCefClientDelegate is being destructed";
 }
 
 void
