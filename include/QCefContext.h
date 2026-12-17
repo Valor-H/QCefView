@@ -78,8 +78,15 @@ public:
   /// <param name="value">The cookie item value</param>
   /// <param name="domain">The applicable domain name</param>
   /// <param name="url">The applicable url</param>
+  /// <param name="sameSite">cef_cookie_same_site_t value (0 keeps the Chromium default)</param>
+  /// <param name="secure">Whether the cookie is restricted to secure contexts</param>
   /// <returns>True on success; otherwise false</returns>
-  bool addCookie(const QString& name, const QString& value, const QString& domain, const QString& url);
+  bool addCookie(const QString& name,
+                 const QString& value,
+                 const QString& domain,
+                 const QString& url,
+                 int sameSite = 0,
+                 bool secure = false);
 
   /// <summary>
   /// Deletes all cookies from the CEF context

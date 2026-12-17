@@ -46,11 +46,17 @@ QCefContext::addArchiveResource(const QString& path,
 }
 
 bool
-QCefContext::addCookie(const QString& name, const QString& value, const QString& domain, const QString& url)
+QCefContext::addCookie(const QString& name,
+                       const QString& value,
+                       const QString& domain,
+                       const QString& url,
+                       int sameSite /*= 0*/,
+                       bool secure /*= false*/)
 {
   Q_D(QCefContext);
 
-  return d->addGlobalCookie(name.toStdString(), value.toStdString(), domain.toStdString(), url.toStdString());
+  return d->addGlobalCookie(
+    name.toStdString(), value.toStdString(), domain.toStdString(), url.toStdString(), sameSite, secure);
 }
 
 bool

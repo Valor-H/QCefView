@@ -82,12 +82,17 @@ bool
 QCefContextPrivate::addGlobalCookie(const std::string& name,
                                     const std::string& value,
                                     const std::string& domain,
-                                    const std::string& url)
+                                    const std::string& url,
+                                    int sameSite,
+                                    bool secure)
 {
   CefCookie cookie;
   CefString(&cookie.name).FromString(name);
   CefString(&cookie.value).FromString(value);
   CefString(&cookie.domain).FromString(domain);
+  CefString(&cookie.path).FromString("/");
+  cookie.same_site = static_cast<cef_cookie_same_site_t>(sameSite);
+  cookie.secure = secure;
   return CefCookieManager::GetGlobalManager(nullptr)->SetCookie(CefString(url), cookie, nullptr);
 }
 

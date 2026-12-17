@@ -124,11 +124,15 @@ public:
   /// <param name="value"></param>
   /// <param name="domain"></param>
   /// <param name="url"></param>
+  /// <param name="sameSite">cef_cookie_same_site_t value, 0 keeps Chromium default</param>
+  /// <param name="secure"></param>
   /// <returns></returns>
   bool addGlobalCookie(const std::string& name,
                        const std::string& value,
                        const std::string& domain,
-                       const std::string& url);
+                       const std::string& url,
+                       int sameSite,
+                       bool secure);
 
   /// <summary>
   ///
