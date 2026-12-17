@@ -30,7 +30,7 @@ QCefContextPrivate::QCefContextPrivate(QCoreApplication* app, int argc, char** a
 QCefContextPrivate::~QCefContextPrivate()
 {
   disconnect(&cefWorkerTimer_, SIGNAL(timeout()), this, SLOT(performCefLoopWork()));
-  disconnect(SIGNAL(aboutToQuit()), this, SLOT(onAboutToQuit()));
+  disconnect(qApp, &QCoreApplication::aboutToQuit, this, &QCefContextPrivate::onAboutToQuit);
 }
 
 CefRefPtr<CefViewBrowserApp>
@@ -130,6 +130,9 @@ QCefContextPrivate::clearCrossOriginWhitelistEntry()
 void
 QCefContextPrivate::uninitialize()
 {
+  // Ensure all browsers are closed before CefShutdown even when aboutToQuit was not emitted.
+  onAboutToQuit();
+
   // cleanup CEF
   uninitializeCef();
 }
